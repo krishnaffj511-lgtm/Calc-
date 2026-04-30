@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voice Enabled Pro Calculator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark-theme">
+
+<div class="app-container">
+    <div class="history-sidebar" id="history-sidebar">
+        <div class="history-header">
+            <span>History</span>
+            <button onclick="clearHistory()" class="btn-clear-hist">Clear</button>
+        </div>
+        <ul id="history-list"></ul>
+    </div>
+
+    <div class="calculator" id="calc-body">
+        <div class="display">
+            <div id="math-preview" class="math-preview"></div>
+            <input type="text" id="result" placeholder="0" readonly>
+            <div id="rate-indicator" class="rate-info">Rate: Loading...</div>
+        </div>
+        
+        <div class="top-controls">
+            <button onclick="toggleHistory()" class="control-btn">📜 History</button>
+            <button onclick="toggleTheme()" id="theme-btn" class="control-btn">☀️ Light</button>
+            <button onclick="toggleScientific()" id="mode-btn" class="control-btn">Sci</button>
+            <button onclick="startVoice()" id="voice-btn" class="control-btn mic-btn">🎤 Speak</button>
+            <button onclick="convertToPKR()" class="control-btn currency-btn">USD➔PKR</button>
+        </div>
+
+        <div class="btn-grid">
+            <div class="scientific-keys" id="sci-keys">
+                <button onclick="appendVal('sin(')">sin</button>
+                <button onclick="appendVal('cos(')">cos</button>
+                <button onclick="appendVal('tan(')">tan</button>
+                <button onclick="appendVal('log(')">log</button>
+                <button onclick="appendVal('sqrt(')">√</button>
+                <button onclick="appendVal('**')">xʸ</button>
+                <button onclick="appendVal('Math.PI')">π</button>
+                <button onclick="appendVal('(')">(</button>
+                <button onclick="appendVal(')')">)</button>
+            </div>
+
+            <div class="standard-keys">
+                <button onclick="clearScreen()" class="btn-red">C</button>
+                <button onclick="backspace()" class="btn-op">⌫</button>
+                <button onclick="appendVal('/')" class="btn-op">÷</button>
+                <button onclick="appendVal('*')" class="btn-op">×</button>
+                <button onclick="appendVal('7')">7</button>
+                <button onclick="appendVal('8')">8</button>
+                <button onclick="appendVal('9')">9</button>
+                <button onclick="appendVal('-')" class="btn-op">−</button>
+                <button onclick="appendVal('4')">4</button>
+                <button onclick="appendVal('5')">5</button>
+                <button onclick="appendVal('6')">6</button>
+                <button onclick="appendVal('+')" class="btn-op">+</button>
+                <button onclick="appendVal('1')">1</button>
+                <button onclick="appendVal('2')">2</button>
+                <button onclick="appendVal('3')">3</button>
+                <button onclick="solve()" class="btn-equal">=</button>
+                <button onclick="appendVal('0')" class="btn-zero">0</button>
+                <button onclick="appendVal('.')">.</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

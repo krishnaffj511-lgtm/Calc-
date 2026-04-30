@@ -1,0 +1,122 @@
+:root {
+    --bg-body: #0f172a; --bg-calc: #1e293b; --text-main: #f8fafc;
+    --display-bg: #020617; --btn-bg: #334155; --btn-hover: #475569;
+    --accent: #f59e0b; --danger: #ef4444; --success: #10b981; --voice: #8b5cf6;
+}
+
+.light-theme {
+    --bg-body: #f1f5f9; --bg-calc: #ffffff; --text-main: #1e293b;
+    --display-bg: #f8fafc; --btn-bg: #e2e8f0; --btn-hover: #cbd5e1;
+    --accent: #2563eb;
+}
+
+body { background: var(--bg-body); display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; font-family: sans-serif; transition: 0.3s; }
+.app-container { display: flex; border-radius: 24px; overflow: hidden; box-shadow: 0 25px 50px rgba(0,0,0,0.5); }
+.history-sidebar { width: 0; background: var(--bg-calc); transition: 0.3s; overflow: hidden; display: flex; flex-direction: column; border-right: 1px solid var(--btn-hover); }
+.history-sidebar.open { width: 220px; }
+.calculator { background: var(--bg-calc); padding: 30px; width: 350px; transition: width 0.3s ease; }
+.calculator.scientific-active { width: 580px; }
+.display { background: var(--display-bg); border-radius: 16px; padding: 15px; margin-bottom: 20px; }
+.display input { width: 100%; border: none; background: transparent; color: var(--text-main); text-align: right; font-size: 2rem; outline: none; }
+.math-preview { color: var(--accent); font-size: 0.8rem; text-align: right; height: 15px; }
+.rate-info { font-size: 0.7rem; color: var(--success); text-align: right; }
+.top-controls { display: flex; gap: 5px; margin-bottom: 15px; }
+.control-btn { flex: 1; height: 35px; background: var(--accent); color: white; border: none; border-radius: 6px; font-size: 0.6rem; cursor: pointer; font-weight: bold; transition: 0.2s; }
+.currency-btn { background: var(--success) !important; }
+.mic-btn { background: var(--voice) !important; }
+
+/* Voice Pulse Animation */
+.listening {
+    background: var(--danger) !important;
+    animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+.btn-grid { display: flex; flex-direction: column; gap: 10px; }
+.scientific-keys, .standard-keys { display: grid; gap: 10px; }
+.scientific-keys { display: none; grid-template-columns: repeat(3, 1fr); }
+.standard-keys { grid-template-columns: repeat(4, 1fr); }
+button { height: 50px; border-radius: 10px; border: none; background: var(--btn-bg); color: var(--text-main); font-size: 1.1rem; cursor: pointer; }
+button:hover { background: var(--btn-hover); }
+.btn-op { color: var(--accent); font-weight: bold; }
+.btn-red { background: var(--danger); color: white; }
+.btn-equal { background: var(--accent); color: white; grid-row: span 2; height: 110px; }
+.btn-zero { grid-column: span 2; }<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voice Enabled Pro Calculator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark-theme">
+
+<div class="app-container">
+    <div class="history-sidebar" id="history-sidebar">
+        <div class="history-header">
+            <span>History</span>
+            <button onclick="clearHistory()" class="btn-clear-hist">Clear</button>
+        </div>
+        <ul id="history-list"></ul>
+    </div>
+
+    <div class="calculator" id="calc-body">
+        <div class="display">
+            <div id="math-preview" class="math-preview"></div>
+            <input type="text" id="result" placeholder="0" readonly>
+            <div id="rate-indicator" class="rate-info">Rate: Loading...</div>
+        </div>
+        
+        <div class="top-controls">
+            <button onclick="toggleHistory()" class="control-btn">📜 History</button>
+            <button onclick="toggleTheme()" id="theme-btn" class="control-btn">☀️ Light</button>
+            <button onclick="toggleScientific()" id="mode-btn" class="control-btn">Sci</button>
+            <button onclick="startVoice()" id="voice-btn" class="control-btn mic-btn">🎤 Speak</button>
+            <button onclick="convertToPKR()" class="control-btn currency-btn">USD➔PKR</button>
+        </div>
+
+        <div class="btn-grid">
+            <div class="scientific-keys" id="sci-keys">
+                <button onclick="appendVal('sin(')">sin</button>
+                <button onclick="appendVal('cos(')">cos</button>
+                <button onclick="appendVal('tan(')">tan</button>
+                <button onclick="appendVal('log(')">log</button>
+                <button onclick="appendVal('sqrt(')">√</button>
+                <button onclick="appendVal('**')">xʸ</button>
+                <button onclick="appendVal('Math.PI')">π</button>
+                <button onclick="appendVal('(')">(</button>
+                <button onclick="appendVal(')')">)</button>
+            </div>
+
+            <div class="standard-keys">
+                <button onclick="clearScreen()" class="btn-red">C</button>
+                <button onclick="backspace()" class="btn-op">⌫</button>
+                <button onclick="appendVal('/')" class="btn-op">÷</button>
+                <button onclick="appendVal('*')" class="btn-op">×</button>
+                <button onclick="appendVal('7')">7</button>
+                <button onclick="appendVal('8')">8</button>
+                <button onclick="appendVal('9')">9</button>
+                <button onclick="appendVal('-')" class="btn-op">−</button>
+                <button onclick="appendVal('4')">4</button>
+                <button onclick="appendVal('5')">5</button>
+                <button onclick="appendVal('6')">6</button>
+                <button onclick="appendVal('+')" class="btn-op">+</button>
+                <button onclick="appendVal('1')">1</button>
+                <button onclick="appendVal('2')">2</button>
+                <button onclick="appendVal('3')">3</button>
+                <button onclick="solve()" class="btn-equal">=</button>
+                <button onclick="appendVal('0')" class="btn-zero">0</button>
+                <button onclick="appendVal('.')">.</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
